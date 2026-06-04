@@ -1,0 +1,23 @@
+# OS files
+.DS_Store
+
+# Editors and IDEs
+.idea/
+.vscode/
+
+# Environment and local secrets
+.env
+.env.*
+*.local
+
+# Build outputs and caches
+build/
+dist/
+coverage/
+node_modules/
+.expo/
+
+# Native project artifacts
+android/app/debug.keystore
+android/app/*.keystore
+android/app/*.jks

@@ -1,0 +1,73 @@
+{
+  "expo": {
+    "name": "ctrlplusmove",
+    "slug": "ctrlplusmove",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/appicon.png",
+    "scheme": "ctrlplusmove",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "buildNumber": "9",
+      "bundleIdentifier": "com.ctrlplusmove.app",
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "We read your Health data to show your daily steps.",
+        "NSHealthUpdateUsageDescription": "We write workout data to Apple Health if you enable syncing.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "appleTeamId": "784F6LD3XD"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "package": "com.ctrlplusmove.app"
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-notifications",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#208AEF",
+          "android": {
+            "image": "./assets/images/splash-icon.png",
+            "imageWidth": 76
+          }
+        }
+      ],
+      [
+        "react-native-health",
+        {
+          "appleHealthManagement": true
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "898241ed-47f3-4082-8c7d-da328b7c014c"
+      }
+    }
+  }
+}

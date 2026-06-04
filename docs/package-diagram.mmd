@@ -1,0 +1,80 @@
+flowchart TB
+
+  subgraph Client["Client App (Expo/React Native)"]
+    subgraph AppShell["Routing & App Shell"]
+      rootLayout["src/app/_layout.tsx"]
+      appLayout["src/app/(app)/_layout.tsx"]
+      appPages["src/app/(app) pages"]
+      authPages["src/app/auth pages"]
+    end
+
+    subgraph UI["UI Components"]
+      homeComp["Homepage Components"]
+      scheduleComp["Schedule Components"]
+      challengesComp["Challenges Components"]
+      friendsComp["Friends Components"]
+      profileComp["Profile Components"]
+      activityComp["Activity Components"]
+      sharedUI["Shared UI (Navbar/Snackbar/Feedback/Logout)"]
+    end
+
+    subgraph Hooks["Hooks"]
+      useCal["useCalendarSync"]
+      useHealth["useHealthData"]
+    end
+
+    subgraph Services["Application Services"]
+      scheduleSvc["scheduleService"]
+      activitySvc["activityService"]
+      challengeSvc["challengeService"]
+      userSvc["userService"]
+      gameSvc["gamificationService"]
+      aiSvc["aiService"]
+      feedbackSvc["feedbackService"]
+      notifSvc["notificationService"]
+      soloProgSvc["soloChallengeProgressService"]
+    end
+
+    subgraph Domain["Domain Model"]
+      types["types (schedule/challenge/activityInvitation)"]
+      constants["constants (activities/challenge library/suggested sessions)"]
+      utils["utils (schedule/date/format/xp/badges/streak)"]
+      theme["theme (colors/commonStyles/paperTheme)"]
+    end
+
+    subgraph Adapters["Platform Adapters"]
+      healthkit["healthkit (permissions/steps/fitness/services)"]
+      firebase["firebase.ts (auth/firestore/storage)"]
+    end
+  end
+
+  subgraph Backend["Backend"]
+    functionsApi["Cloud Functions API (functions/src/index.ts)"]
+    openai["OpenAI API"]
+  end
+
+  AppShell --> UI
+  AppShell --> Services
+  AppShell --> Domain
+
+  UI --> Services
+  UI --> Hooks
+  UI --> Domain
+
+  Hooks --> Adapters
+
+  Services --> Domain
+  Services --> Adapters
+
+  gameSvc --> activitySvc
+  gameSvc --> challengeSvc
+  gameSvc --> userSvc
+
+  scheduleSvc --> notifSvc
+  activitySvc --> notifSvc
+  challengeSvc --> userSvc
+
+  soloProgSvc --> healthkit
+
+  aiSvc --> functionsApi
+  functionsApi --> openai

@@ -1,0 +1,89 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title CtrlPlusMove - Application Package Diagram
+
+package "Client App (Expo/React Native)" {
+  package "Routing & App Shell" as AppShell {
+    [src/app/_layout.tsx]
+    [src/app/(app)/_layout.tsx]
+    [src/app/(app) pages]
+    [src/app/auth pages]
+  }
+
+  package "UI Components" as UI {
+    [Homepage Components]
+    [Schedule Components]
+    [Challenges Components]
+    [Friends Components]
+    [Profile Components]
+    [Activity Components]
+    [Shared UI]\n[Navbar / Snackbar / FeedbackButton / LogOutButton]
+  }
+
+  package "Hooks" as Hooks {
+    [useCalendarSync]
+    [useHealthData]
+  }
+
+  package "Application Services" as Services {
+    [scheduleService]
+    [activityService]
+    [challengeService]
+    [userService]
+    [gamificationService]
+    [aiService]
+    [feedbackService]
+    [notificationService]
+    [soloChallengeProgressService]
+  }
+
+  package "Domain Model" as Domain {
+    [types]\n[schedule/challenge/activityInvitation]
+    [constants]\n[activities/challenge library/suggested sessions]
+    [utils]\n[schedule generation/date/format/xp/badges/streak]
+    [theme]\n[colors/commonStyles/paperTheme]
+  }
+
+  package "Platform Adapters" as Adapters {
+    [healthkit]\n[permissions/steps/fitness/services]
+    [firebase.ts]\n[Firebase app/auth/firestore/storage]
+  }
+}
+
+package "Backend" as Backend {
+  [Cloud Functions API]\n[functions/src/index.ts]
+  [OpenAI API]
+}
+
+' Core dependency directions
+AppShell --> UI
+AppShell --> Services
+AppShell --> Domain
+
+UI --> Services
+UI --> Hooks
+UI --> Domain
+
+Hooks --> Adapters
+
+Services --> Domain
+Services --> Adapters
+
+' Internal service dependencies
+[gamificationService] --> [activityService]
+[gamificationService] --> [challengeService]
+[gamificationService] --> [userService]
+
+[scheduleService] --> [notificationService]
+[activityService] --> [notificationService]
+[challengeService] --> [userService]
+
+[soloChallengeProgressService] --> [healthkit]\n[permissions/steps/fitness/services]
+
+' External integrations
+[aiService] --> [Cloud Functions API]\n[functions/src/index.ts]
+[Cloud Functions API]\n[functions/src/index.ts] --> [OpenAI API]
+
+@enduml
